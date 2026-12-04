@@ -7,8 +7,9 @@ Source: user-provided text attachments in the current WorkBuddy conversation. Pr
 | Candy | `assets/candy.txt` | None |
 | Pelican | `assets/pelican.txt` | Candidate must create an HTML file containing an SVG 2D animation |
 | Qin Shi Huang | `assets/combined.txt` | Candidate must save `result.svg` in the isolated task working directory |
-| Pompeii (official fixed version) | `assets/pompeii-rp040-ignored-three-v3-20261113.txt` | `question-radar-mr-four-150-v2.png`, `output_schema.json`, `pompeii-README.md`, and matching `pompeii-gold-radar-mr-four-150-v2.json` |
-| Pompeii (legacy) | `assets/pompeii-rp040-ignored-three-v3-20261113.txt` | `question.png` and its matching legacy gold only |
+| Pompeii (fixed) | `assets/pompeii-rp040-ignored-three-v3-20261113.txt` | Stage `assets/question-radar-mr-four-150-v2.png` as `question.png` and `assets/output_schema.json` as `output_schema.json`, both at the candidate workspace root. |
+
+For fixed Pompeii, verify the staged `question.png` against `questionSha256` in `assets/pompeii-gold-radar-mr-four-150-v2.json`. Keep that gold file and other grading materials on the grader side only. Do not stage the archived `assets/question.png` as the fixed input.
 
 The `combined.txt` prompt embeds a separate candy problem with counts 7/9/8 and 7/6/4. Do not substitute the standalone Candy prompt, whose counts are 6/6/5 and 5/5/3.
 

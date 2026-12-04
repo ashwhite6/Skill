@@ -67,23 +67,19 @@ Validate SVG XML, internal references, required text, and the answer 21 separate
 
 ## Pompeii
 
-Use the fixed image `assets/question-radar-mr-four-150-v2.png`, its matching bundled gold, `assets/output_schema.json`, and `assets/pompeii-README.md`. The prompt requires a JSON object with only an `edges` array; each edge is an undirected pair `{"a":"A","b":"B"}` with labels in dictionary order and no duplicate edges. Validate JSON against the schema before scoring.
+Use the unchanged fixed prompt and the candidate workspace's `question.png`. This must be a byte-for-byte copy of `assets/question-radar-mr-four-150-v2.png`. Before running or grading, verify the staged image's SHA-256 against `questionSha256` in the grader-only `assets/pompeii-gold-radar-mr-four-150-v2.json`. The legacy `assets/question.png` and legacy gold are archival only: the declared hash does not match the archived image, so do not use them for scoring.
 
 ### Edge-set scoring
 
-The Pompeii task uses edge-set F1:
+Record the Pompeii scoring revision as `rp040-ignore-three-v3` in the internal audit record.
 
-`F1 = 2 * TP / (2 * TP + FP + FN)`
-
-The fixed image is bundled as `assets/question-radar-mr-four-150-v2.png`; its matching gold set is `assets/pompeii-gold-radar-mr-four-150-v2.json` and contains 15 edges. The earlier `assets/question.png` and `assets/pompeii-gold-mr-four-150-v2.json` are retained as a legacy/reference pair only. Convert the raw 0-100 score to the Pompeii weight with:
-
-`weighted_score = F1 * 45`
-
-Normalize both predicted and gold edges as undirected dictionary-order pairs before counting TP, FP, and FN. A format error or empty answer scores 0.
+1. Before filtering, validate `model_answer.json` against `assets/output_schema.json` and check that every pair is strictly in dictionary order (no self-loops) and that no pairs repeat. Invalid formatting or an empty answer scores 0 under the format rule; filtering must not hide invalid edges or duplicates.
+2. Normalize the valid prediction and the gold to undirected edge sets. Remove C–D, D–F, and E–I from **both** sets before counting true positives, false positives, and false negatives. There are 14 scored gold edges. A valid prediction with no scored edges receives 0.
+3. Compute `F1 = 2 * TP / (2 * TP + FP + FN)`, raw score `F1 * 100`, and weighted score `F1 * 45`.
 
 ### Validity checks
 
-Keep the gold version and local image hash in the internal audit record. `model_answer.json` must be created by the isolated candidate session and verified after the session ends. Never create, repair, or overwrite the candidate answer from an agent's prose, a guessed edge list, or a reviewer message. If the artifact or input pairing is invalid, mark the task invalid rather than including a diagnostic score in the composite.
+Keep the gold version and staged image hash in the internal audit record. `model_answer.json` must be created by the isolated candidate session and verified after the session ends. Never create, repair, or overwrite the candidate answer from an agent's prose, a guessed edge list, or a reviewer message. If the artifact or input pairing is invalid, mark the task invalid rather than including a diagnostic score in the composite.
 
 ## Composite Reporting
 

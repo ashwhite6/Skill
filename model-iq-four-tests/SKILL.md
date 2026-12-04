@@ -43,4 +43,4 @@ Run the four supplied probes by default, preserve comparable conditions, and rep
 
 ## Bundled Prompt Resources
 
-Read `references/prompts.md` for filenames and dependencies. Copy prompts verbatim. For the fixed Pompeii version, supply `assets/question-radar-mr-four-150-v2.png`, `assets/output_schema.json`, and `assets/pompeii-README.md`; score against its matching bundled gold only.
+Read `references/prompts.md` for filenames and dependencies. Copy prompts verbatim. For fixed Pompeii, copy `assets/question-radar-mr-four-150-v2.png` byte-for-byte to `question.png` at the root of the isolated candidate workspace. Supply the exact task prompt and `output_schema.json`. Verify the staged image hash before launching; keep the gold, rubric, and full skill bundle outside the candidate workspace and context. Score using `references/scoring.md`.

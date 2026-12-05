@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "user-style",
+  "version": "1.2.0",
+  "description": "个人工作风格技能，适用于科研接续、稿件审阅和数据分析复现。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "个人工作风格",
+        "shortDescription": "按个人工作习惯完成科研、稿件和分析交付"
+      }
+    }
+  }
+}

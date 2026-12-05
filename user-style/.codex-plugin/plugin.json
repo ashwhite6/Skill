@@ -1,0 +1,19 @@
+{
+  "interface": {
+    "displayName": "个人工作风格",
+    "shortDescription": "按个人工作习惯完成科研、稿件和分析交付",
+    "longDescription": "个人工作风格技能，适用于科研接续、稿件审阅和数据分析复现。",
+    "developerName": "Workspace upload",
+    "category": "Other",
+    "capabilities": [],
+    "defaultPrompt": null
+  },
+  "name": "user-style",
+  "version": "1.2.0",
+  "description": "个人工作风格技能，适用于科研接续、稿件审阅和数据分析复现。",
+  "author": {
+    "name": "Workspace upload"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}
